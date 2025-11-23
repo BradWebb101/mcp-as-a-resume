@@ -1,0 +1,35 @@
+{
+  "version": "39.0.0",
+  "files": {
+    "57ff37775d044668f07a361eaf289b40da01f522f8d58883bee8841925ad8314": {
+      "source": {
+        "path": "ResumeMcpStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "209947416217-eu-west-1": {
+          "bucketName": "cdk-hnb659fds-assets-209947416217-eu-west-1",
+          "objectKey": "57ff37775d044668f07a361eaf289b40da01f522f8d58883bee8841925ad8314.json",
+          "region": "eu-west-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::209947416217:role/cdk-hnb659fds-file-publishing-role-209947416217-eu-west-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {
+    "ff710a6e0799320ce7cc3bfee1969071b091b35a8762c6885cccab262f34ce4b": {
+      "source": {
+        "directory": "asset.ff710a6e0799320ce7cc3bfee1969071b091b35a8762c6885cccab262f34ce4b",
+        "platform": "linux/arm64"
+      },
+      "destinations": {
+        "209947416217-eu-west-1": {
+          "repositoryName": "cdk-hnb659fds-container-assets-209947416217-eu-west-1",
+          "imageTag": "ff710a6e0799320ce7cc3bfee1969071b091b35a8762c6885cccab262f34ce4b",
+          "region": "eu-west-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::209947416217:role/cdk-hnb659fds-image-publishing-role-209947416217-eu-west-1"
+        }
+      }
+    }
+  }
+}

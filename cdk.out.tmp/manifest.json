@@ -1,0 +1,101 @@
+{
+  "version": "39.0.0",
+  "artifacts": {
+    "ResumeMcpStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "ResumeMcpStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "ResumeMcpStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://209947416217/eu-west-1",
+      "properties": {
+        "templateFile": "ResumeMcpStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::209947416217:role/cdk-hnb659fds-deploy-role-209947416217-eu-west-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::209947416217:role/cdk-hnb659fds-cfn-exec-role-209947416217-eu-west-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-209947416217-eu-west-1/57ff37775d044668f07a361eaf289b40da01f522f8d58883bee8841925ad8314.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "ResumeMcpStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::209947416217:role/cdk-hnb659fds-lookup-role-209947416217-eu-west-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "ResumeMcpStack.assets"
+      ],
+      "metadata": {
+        "/ResumeMcpStack/McpResumeTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "McpResumeTableE9478296"
+          }
+        ],
+        "/ResumeMcpStack/McpLambda/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "McpLambdaServiceRole9534B0DE"
+          }
+        ],
+        "/ResumeMcpStack/McpLambda/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "McpLambdaServiceRoleDefaultPolicyB1254748"
+          }
+        ],
+        "/ResumeMcpStack/McpLambda/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "McpLambda1A73A172"
+          }
+        ],
+        "/ResumeMcpStack/McpLambda/FunctionUrl/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "McpLambdaFunctionUrl870E10C7"
+          }
+        ],
+        "/ResumeMcpStack/McpLambda/AllowCloudFrontServicePrincipal": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "McpLambdaAllowCloudFrontServicePrincipal8471F791"
+          }
+        ],
+        "/ResumeMcpStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/ResumeMcpStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/ResumeMcpStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "ResumeMcpStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}

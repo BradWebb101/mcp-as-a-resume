@@ -1,0 +1,235 @@
+{
+ "Resources": {
+  "McpResumeTableE9478296": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "category",
+      "AttributeType": "S"
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "category",
+      "KeyType": "HASH"
+     }
+    ],
+    "ProvisionedThroughput": {
+     "ReadCapacityUnits": 1,
+     "WriteCapacityUnits": 1
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "ResumeMcpStack/McpResumeTable/Resource"
+   }
+  },
+  "McpLambdaServiceRole9534B0DE": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ResumeMcpStack/McpLambda/ServiceRole/Resource"
+   }
+  },
+  "McpLambdaServiceRoleDefaultPolicyB1254748": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:Query",
+        "dynamodb:Scan"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "McpResumeTableE9478296",
+          "Arn"
+         ]
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "McpLambdaServiceRoleDefaultPolicyB1254748",
+    "Roles": [
+     {
+      "Ref": "McpLambdaServiceRole9534B0DE"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ResumeMcpStack/McpLambda/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "McpLambda1A73A172": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "arm64"
+    ],
+    "Code": {
+     "ImageUri": {
+      "Fn::Sub": "209947416217.dkr.ecr.eu-west-1.${AWS::URLSuffix}/cdk-hnb659fds-container-assets-209947416217-eu-west-1:ff710a6e0799320ce7cc3bfee1969071b091b35a8762c6885cccab262f34ce4b"
+     }
+    },
+    "Environment": {
+     "Variables": {
+      "TABLE_NAME": {
+       "Ref": "McpResumeTableE9478296"
+      },
+      "GITHUB_USERNAME": "bradwebb101",
+      "MEDIUM_USERNAME": "@bradwebb101"
+     }
+    },
+    "FunctionName": "mcp-resume-server",
+    "MemorySize": 512,
+    "PackageType": "Image",
+    "Role": {
+     "Fn::GetAtt": [
+      "McpLambdaServiceRole9534B0DE",
+      "Arn"
+     ]
+    },
+    "Timeout": 30
+   },
+   "DependsOn": [
+    "McpLambdaServiceRoleDefaultPolicyB1254748",
+    "McpLambdaServiceRole9534B0DE"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "ResumeMcpStack/McpLambda/Resource",
+    "aws:asset:path": "asset.ff710a6e0799320ce7cc3bfee1969071b091b35a8762c6885cccab262f34ce4b",
+    "aws:asset:dockerfile-path": "Dockerfile",
+    "aws:asset:property": "Code.ImageUri"
+   }
+  },
+  "McpLambdaFunctionUrl870E10C7": {
+   "Type": "AWS::Lambda::Url",
+   "Properties": {
+    "AuthType": "AWS_IAM",
+    "Cors": {
+     "AllowHeaders": [
+      "*"
+     ],
+     "AllowMethods": [
+      "*"
+     ],
+     "AllowOrigins": [
+      "*"
+     ]
+    },
+    "TargetFunctionArn": {
+     "Fn::GetAtt": [
+      "McpLambda1A73A172",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ResumeMcpStack/McpLambda/FunctionUrl/Resource"
+   }
+  },
+  "McpLambdaAllowCloudFrontServicePrincipal8471F791": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunctionUrl",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "McpLambda1A73A172",
+      "Arn"
+     ]
+    },
+    "Principal": "cloudfront.amazonaws.com",
+    "SourceArn": "arn:aws:cloudfront::209947416217:distribution/E2C0BOLPH7I9U9"
+   },
+   "Metadata": {
+    "aws:cdk:path": "ResumeMcpStack/McpLambda/AllowCloudFrontServicePrincipal"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/02QzU7EMAyEn4V7atge4MyPkLitunBeuYmpvE1iFKesqirvjpJdEKf5NDMaS+5h93APdzd41s66ufM8wnbIaGeDZz1ubo0YxI2wvePoyTx/xgbFeAyjQ9hexM6U3gJO9LpEm1libf3xL3wkX/2r7CkFVmWJxTAG2Aa5rDfdi2e7tl6jYsimI6pSVvh38LE6NYOBvkQ5S1qfUKmYgVSWZMm0yiHjxHFq+9egmCiO4KS3330Pu/qDkzJ3aYmZA8Fw0R+HjbEqIAEAAA=="
+   },
+   "Metadata": {
+    "aws:cdk:path": "ResumeMcpStack/CDKMetadata/Default"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}
